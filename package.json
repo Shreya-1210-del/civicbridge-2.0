@@ -1,0 +1,19 @@
+{
+  "name": "civicbridge",
+  "private": true,
+  "version": "1.0.0",
+  "engines": { "node": ">=18.20.0" },
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "start": "concurrently \"npm run start -w backend\" \"npm run start -w frontend\"",
+    "seed": "npm run seed -w backend",
+    "build": "npm run build -w frontend",
+    "test": "npm run test --workspaces --if-present"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
